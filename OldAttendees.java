@@ -33,18 +33,29 @@ public class OldAttendees
 
     try (Scanner myReader = new Scanner(listOfOldAttendees))
     {
+        String comma = ",";
+        int counter = 0; //counts the number of chars that come before each comma
+        //count number of chars before each comma and test to see if it's a comma. if comma, then assign those chars before to the next index of 0-4. once line break, increase num attendees by 1 to go to next line in the array
+        //j is the num 0-3 (array index) and l is the num of old attendee we are on
         while(myReader.hasNextLine())
         {
             String data = myReader.nextLine();
-            for(int l = 0; l < numOldAttendees; l++)
+            if(j <= 2)
             {
-                for(int j = 0; j < 4; j++)
+                if(str.substring(i-1, i).equals(","))
                 {
-
+                    attendees[j][l] = data.substring(i-counter, i-1);
+                    counter = 0;
+                    i+=2;
+                    j++;
                 }
-            }
-
-
+                //need to test to see if there is a line break if j = 4
+                else
+                {
+                    counter++;
+                    i++;
+                }
+            }    
         }
     }
     catch(FileNotFoundException e)
