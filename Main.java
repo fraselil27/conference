@@ -8,3 +8,4 @@ public class Main
         Attendee a1 = new Attendee(int numNewGuests, int details[]); 
     }
 }
+
