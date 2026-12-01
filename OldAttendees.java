@@ -29,31 +29,29 @@ public class OldAttendees
         e.printStackTrace();
     }
 
-    String attendees[][] = [3][numOldAttendees];
+    String attendees[][] = [4][numOldAttendees];
 
     try (Scanner myReader = new Scanner(listOfOldAttendees))
     {
-        while(myReader)
-    }
+        while(myReader.hasNextLine())
+        {
+            String data = myReader.nextLine();
+            for(int l = 0; l < numOldAttendees; l++)
+            {
+                for(int j = 0; j < 4; j++)
+                {
 
+                }
+            }
+
+
+        }
+    }
+    catch(FileNotFoundException e)
+    {
+        System.out.println("An error occurred.");
+        e.printStackTrace();
+    }
 }
 
 
-
-
-public class ReadFile {
-  public static void main(String[] args) {
-    File myObj = new File("filename.txt");
-
-    // try-with-resources: Scanner will be closed automatically
-    try (Scanner myReader = new Scanner(myObj)) {
-      while (myReader.hasNextLine()) {
-        String data = myReader.nextLine();
-        System.out.println(data);
-      }
-    } catch (FileNotFoundException e) {
-      System.out.println("An error occurred.");
-      e.printStackTrace();
-    }
-  }
-}
