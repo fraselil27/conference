@@ -39,30 +39,42 @@ public class OldAttendees
         //j is the num 0-3 (array index) and l is the num of old attendee we are on
         int numSectionOfData = 0;
         int numCharsCoveredInLine = 1;
-        int numAttendee;
+        int numAttendee = 1;
         while(myReader.hasNextLine())
         {
             String data = myReader.nextLine();
-            if(numSectionOfData <= 2)
+            while(numAttendee <= 90)
             {
-                if(str.substring(numCharsCoveredInLine-1, numCharsCoveredInLine).equals(","))
+                if(numSectionOfData <= 2)
                 {
-                    attendees[numSectionOfData][numAttendee] = data.substring(numCharsCoveredInLine-numCharsBeforeComma, numCharsCoveredInLine-1);
-                    numCharsBeforeComma = 0;
-                    numCharsCoveredInLine+=2;
-                    numSectionOfData++;
+                    if(str.substring(numCharsCoveredInLine-1, numCharsCoveredInLine).equals(","))
+                    {
+                        attendees[numSectionOfData][numAttendee] = data.substring(numCharsCoveredInLine-numCharsBeforeComma, numCharsCoveredInLine-1);
+                        numCharsBeforeComma = 0;
+                        numCharsCoveredInLine+=2;
+                        numSectionOfData++;
+                    }
+                    else
+                    {
+                        numCharsBeforeComma++;
+                        numCharsCoveredInLine++;
+                    }
                 }
-                else
+                else if(numSectionOfData == 3 && numAttendee == 90)
                 {
-                    numCharsBeforeComma++;
-                    numCharsCoveredInLine++;
+                    //get the length of line 90 and record the chars after the last comma 
+                    int length = data.length();
+                    //fix length-2 later
+                    attendees[numSectionOfData][numAttendee] = data.substring(length-2, length);
+                    return attendees[][];
                 }
-            }
-            else if(numSectionOfData == 3)
-            {
+                else if(numSectionOfData == 3)
+                {
                 //need to test for linebreak
-
-            }    
+                
+                
+                }  
+            }  
         }
     }
     catch(FileNotFoundException e)
