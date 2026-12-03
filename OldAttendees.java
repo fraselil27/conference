@@ -34,27 +34,34 @@ public class OldAttendees
     try (Scanner myReader = new Scanner(listOfOldAttendees))
     {
         String comma = ",";
-        int counter = 0; //counts the number of chars that come before each comma
+        int numCharsBeforeComma = 0; //counts the number of chars that come before each comma
         //count number of chars before each comma and test to see if it's a comma. if comma, then assign those chars before to the next index of 0-4. once line break, increase num attendees by 1 to go to next line in the array
         //j is the num 0-3 (array index) and l is the num of old attendee we are on
+        int numSectionOfData = 0;
+        int numCharsCoveredInLine = 1;
+        int numAttendee;
         while(myReader.hasNextLine())
         {
             String data = myReader.nextLine();
-            if(j <= 2)
+            if(numSectionOfData <= 2)
             {
-                if(str.substring(i-1, i).equals(","))
+                if(str.substring(numCharsCoveredInLine-1, numCharsCoveredInLine).equals(","))
                 {
-                    attendees[j][l] = data.substring(i-counter, i-1);
-                    counter = 0;
-                    i+=2;
-                    j++;
+                    attendees[numSectionOfData][numAttendee] = data.substring(numCharsCoveredInLine-numCharsBeforeComma, numCharsCoveredInLine-1);
+                    numCharsBeforeComma = 0;
+                    numCharsCoveredInLine+=2;
+                    numSectionOfData++;
                 }
-                //need to test to see if there is a line break if j = 4
                 else
                 {
-                    counter++;
-                    i++;
+                    numCharsBeforeComma++;
+                    numCharsCoveredInLine++;
                 }
+            }
+            else if(numSectionOfData == 3)
+            {
+                //need to test for linebreak
+
             }    
         }
     }
