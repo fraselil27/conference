@@ -8,43 +8,41 @@ import java.util.Scanner; //import scanner to read text files
 
 public class OldAttendees
 {
-
-
     File listOfOldAttendees = new File("names.csv");
 
     //this gets the number of 'old attendees' that are in the names.csv file
     int numOldAttendees = 0;
     public OldAttendees()
     {
-    try (Scanner myReader = new Scanner(listOfOldAttendees))
-    {   
+        try (Scanner myReader = new Scanner(listOfOldAttendees))
+        {   
         
-        while (myReader.hasNextLine())
-        {
-            numOldAttendees++;
+            while (myReader.hasNextLine())
+            {
+               numOldAttendees++;
+            }
         }
-    }
-    //need this for the program to run
-    catch(FileNotFoundException e)
-    {
-        System.out.println("An error occurred.");
-        e.printStackTrace();
-    }
-
-    String attendees[][] = new String[4][numOldAttendees];
-
-    try (Scanner myReader = new Scanner(listOfOldAttendees))
-    {
-        String comma = ",";
-        int numCharsBeforeComma = 0; //counts the number of chars that come before each comma
-        //count number of chars before each comma and test to see if it's a comma. if comma, then assign those chars before to the next index of 0-4. once line break, increase num attendees by 1 to go to next line in the array
-        //j is the num 0-3 (array index) and l is the num of old attendee we are on
-        int numSectionOfData = 0;
-        int numCharsCoveredInLine = 1;
-        int numAttendee = 1;
-        while(myReader.hasNextLine())
+        //need this for the program to run
+        catch(FileNotFoundException e)
         {
-            String data = myReader.nextLine();
+            System.out.println("An error occurred.");
+            e.printStackTrace();
+        }
+
+        String attendees[][] = new String[4][numOldAttendees];
+
+        try (Scanner myReader = new Scanner(listOfOldAttendees))
+        {
+            String comma = ",";
+            int numCharsBeforeComma = 0; //counts the number of chars that come before each comma
+            //count number of chars before each comma and test to see if it's a comma. if comma, then assign those chars before to the next index of 0-4. once line break, increase num attendees by 1 to go to next line in the array
+            //j is the num 0-3 (array index) and l is the num of old attendee we are on
+            int numSectionOfData = 0;
+            int numCharsCoveredInLine = 1;
+            int numAttendee = 1;
+            while(myReader.hasNextLine())
+            {
+                String data = myReader.nextLine();
                 if(numSectionOfData <= 2)
                 {
                     if(data.substring(numCharsCoveredInLine-1, numCharsCoveredInLine).equals(","))
@@ -68,24 +66,21 @@ public class OldAttendees
                     attendees[numSectionOfData][numAttendee] = data.substring(numCharsCoveredInLine, length);
                 }  
               
+            }
+            for(int i = 0; i < 4; i++)
+            {
+                for(int j = 0; j < numOldAttendees; j++)
+                {
+                    System.out.print(attendees[i][j]);
+                }
+                System.out.print("\n");
+            }
         }
-        for(int i = 0; i < 4; i++)
-    {
-        for(int j = 0; j < numOldAttendees; j++)
+        catch(FileNotFoundException e)
         {
-            System.out.print(attendees[i][j]);
+            System.out.println("An error occurred.");
+            e.printStackTrace();
         }
-        System.out.print("\n");
-    }
-    }
-    catch(FileNotFoundException e)
-    {
-        System.out.println("An error occurred.");
-        e.printStackTrace();
-    }
-
-        
-
     }
 }
 
