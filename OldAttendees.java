@@ -13,11 +13,12 @@ public class OldAttendees
     File listOfOldAttendees = new File("names.csv");
 
     //this gets the number of 'old attendees' that are in the names.csv file
-    public void attendeesOld
+    int numOldAttendees = 0;
+    public OldAttendees()
     {
     try (Scanner myReader = new Scanner(listOfOldAttendees))
     {   
-        int numOldAttendees = 0;
+        
         while (myReader.hasNextLine())
         {
             numOldAttendees++;
@@ -30,7 +31,7 @@ public class OldAttendees
         e.printStackTrace();
     }
 
-    String attendees[][] = [4][numOldAttendees];
+    String attendees[][] = new String[4][numOldAttendees];
 
     try (Scanner myReader = new Scanner(listOfOldAttendees))
     {
@@ -44,11 +45,9 @@ public class OldAttendees
         while(myReader.hasNextLine())
         {
             String data = myReader.nextLine();
-            while(numAttendee <= 90)
-            {
                 if(numSectionOfData <= 2)
                 {
-                    if(str.substring(numCharsCoveredInLine-1, numCharsCoveredInLine).equals(","))
+                    if(data.substring(numCharsCoveredInLine-1, numCharsCoveredInLine).equals(","))
                     {
                         attendees[numSectionOfData][numAttendee] = data.substring(numCharsCoveredInLine-numCharsBeforeComma, numCharsCoveredInLine-1);
                         numCharsBeforeComma = 0;
@@ -68,8 +67,16 @@ public class OldAttendees
                     //fix length-2 later
                     attendees[numSectionOfData][numAttendee] = data.substring(numCharsCoveredInLine, length);
                 }  
-            }  
+              
         }
+        for(int i = 0; i < 4; i++)
+    {
+        for(int j = 0; j < numOldAttendees; j++)
+        {
+            System.out.print(attendees[i][j]);
+        }
+        System.out.print("\n");
+    }
     }
     catch(FileNotFoundException e)
     {
@@ -77,8 +84,8 @@ public class OldAttendees
         e.printStackTrace();
     }
 
+        
 
-    
     }
 }
 
