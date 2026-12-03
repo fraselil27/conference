@@ -13,7 +13,8 @@ public class OldAttendees
     File listOfOldAttendees = new File("names.csv");
 
     //this gets the number of 'old attendees' that are in the names.csv file
-
+    public void attendeesOld
+    {
     try (Scanner myReader = new Scanner(listOfOldAttendees))
     {   
         int numOldAttendees = 0;
@@ -60,19 +61,12 @@ public class OldAttendees
                         numCharsCoveredInLine++;
                     }
                 }
-                else if(numSectionOfData == 3 && numAttendee == 90)
+                else if(numSectionOfData == 3)
                 {
                     //get the length of line 90 and record the chars after the last comma 
                     int length = data.length();
                     //fix length-2 later
-                    attendees[numSectionOfData][numAttendee] = data.substring(length-2, length);
-                    return attendees[][];
-                }
-                else if(numSectionOfData == 3)
-                {
-                //need to test for linebreak
-                
-                
+                    attendees[numSectionOfData][numAttendee] = data.substring(numCharsCoveredInLine, length);
                 }  
             }  
         }
@@ -81,6 +75,10 @@ public class OldAttendees
     {
         System.out.println("An error occurred.");
         e.printStackTrace();
+    }
+
+
+    
     }
 }
 
