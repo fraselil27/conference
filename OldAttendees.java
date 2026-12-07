@@ -58,7 +58,7 @@ public class OldAttendees
                     {
                         if(data.substring(numCharsCoveredInLine-1, numCharsCoveredInLine).equals(","))
                         {
-                            attendees[numSectionOfData][numAttendee] = data.substring(numCharsCoveredInLine-numCharsBeforeComma, numCharsCoveredInLine-1);
+                            attendees[numSectionOfData][numAttendee] = data.substring(numCharsCoveredInLine-numCharsBeforeComma-1, numCharsCoveredInLine-1);
                             numCharsBeforeComma = 0;
                             numCharsCoveredInLine+=2;
                             numSectionOfData++;
