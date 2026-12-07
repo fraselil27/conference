@@ -12,6 +12,8 @@ public class OldAttendees
 
     //this gets the number of 'old attendees' that are in the names.csv file
     int numOldAttendees = 0;
+    int myRead = 0;
+
     public OldAttendees()
     {
         try (Scanner myReader = new Scanner(listOfOldAttendees))
@@ -20,6 +22,9 @@ public class OldAttendees
             while (myReader.hasNextLine())
             {
                numOldAttendees++;
+               myReader.nextLine();
+               myRead += 1;
+               System.out.println(numOldAttendees);
             }
         }
         //need this for the program to run
@@ -40,32 +45,42 @@ public class OldAttendees
             int numSectionOfData = 0;
             int numCharsCoveredInLine = 1;
             int numAttendee = 1;
+            int done = 1;
+            myRead = 0;
+            String data = myReader.nextLine();
             while(myReader.hasNextLine())
             {
-                String data = myReader.nextLine();
-                if(numSectionOfData <= 2)
+                done = 0;
+                System.out.print(done);
+                while(done == 0)
                 {
-                    if(data.substring(numCharsCoveredInLine-1, numCharsCoveredInLine).equals(","))
+                    if(numSectionOfData <= 2)
                     {
-                        attendees[numSectionOfData][numAttendee] = data.substring(numCharsCoveredInLine-numCharsBeforeComma, numCharsCoveredInLine-1);
-                        numCharsBeforeComma = 0;
-                        numCharsCoveredInLine+=2;
-                        numSectionOfData++;
+                        if(data.substring(numCharsCoveredInLine-1, numCharsCoveredInLine).equals(","))
+                        {
+                            attendees[numSectionOfData][numAttendee] = data.substring(numCharsCoveredInLine-numCharsBeforeComma, numCharsCoveredInLine-1);
+                            numCharsBeforeComma = 0;
+                            numCharsCoveredInLine+=2;
+                            numSectionOfData++;
+                        }
+                        else
+                        {
+                            numCharsBeforeComma++;
+                            System.out.print(numCharsBeforeComma);
+                            numCharsCoveredInLine++;
+                        }
                     }
-                    else
+                    else if(numSectionOfData == 3)
                     {
-                        numCharsBeforeComma++;
-                        numCharsCoveredInLine++;
-                    }
+                        //get the length of line 90 and record the chars after the last comma 
+                        int length = data.length();
+                        //fix length-2 later
+                        attendees[numSectionOfData][numAttendee] = data.substring(numCharsCoveredInLine, length);
+                        myReader.nextLine();
+                        myRead += 1;
+                        done = 1;
+                    }  
                 }
-                else if(numSectionOfData == 3)
-                {
-                    //get the length of line 90 and record the chars after the last comma 
-                    int length = data.length();
-                    //fix length-2 later
-                    attendees[numSectionOfData][numAttendee] = data.substring(numCharsCoveredInLine, length);
-                }  
-              
             }
             for(int i = 0; i < 4; i++)
             {
